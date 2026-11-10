@@ -621,6 +621,8 @@ public class AWPlayerReportTicket extends AWTicket {
         Collection<AWTicket> openTickets = AWTicketsManager.getOpenTickets();
         this.relatedTickets.clear();
         for (AWTicket _ticket : openTickets) {
+            if (_ticket == this || _ticket.id == this.id)
+                continue;
             if (!(_ticket instanceof AWPlayerReportTicket ticket))
                 continue;
             if (ticket.accusedUsername.equalsIgnoreCase(this.accusedUsername)) {

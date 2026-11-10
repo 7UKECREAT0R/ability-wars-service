@@ -78,7 +78,7 @@ public class Links {
          * @throws SQLException If an error occurs while executing the database query.
          */
         public static void linkEvidenceToTicket(long ticketId, long evidenceId) throws SQLException {
-            var statement = AWDatabase.connection.prepareStatement("INSERT INTO ticket_evidence_link VALUES (?, ?)");
+            var statement = AWDatabase.connection.prepareStatement("INSERT OR IGNORE INTO ticket_evidence_link VALUES (?, ?)");
             statement.setLong(1, ticketId);
             statement.setLong(2, evidenceId);
             statement.execute();
