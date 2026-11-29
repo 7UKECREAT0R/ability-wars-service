@@ -8,6 +8,9 @@ A service which lets Roblox connect with a Discord Bot, lets mods run in-game co
 ### Too long, did read:
 A Java application which runs both a [Spring Boot](https://spring.io/projects/spring-boot) web API, and a Discord Bot with [JDA](https://github.com/discord-jda/JDA). In tandem, these two services drive the moderation side of the Roblox game [Ability Wars](https://www.roblox.com/games/8260276694/UPDATE-Ability-Wars). I developed this as a portfolio-building exercise, learning experience for Spring Boot, and just for fun. 😁 Despite this though, this software is an absolute powerhouse with deep integration and pretty solid infrastructure. I think there is some scalability issues when it comes to how the database code works, but overall it's really solid and fast.
 
+### AI Disclosure
+Less than 1% of the code in this repository was written by AI. It's not great code, but it's not great code because it's mine. Claude is listed as a contributor because *any* contribution puts you on that list, which in this case was a commit made by another contributor + Claude. If you want to make a PR with Claude, please do but keep it very limited in scope and do a pass over it to make sure it fits the project code style, and test it to make sure it actually compiles/runs. I appreciate any/all contributions, but this is not a slop project and requires much forethought before making a change.
+
 ### Documentation
 I'm releasing this to hopefully help out someone interested in doing something similar for their own game with a similar tech stack. All the source code is documented and commented to the BEST of my ability to hopefully enable easy understanding and modification. It's REALLY biased for Ability Wars, but that's just because that's what it's designed for. Hack this code up all you want and make it your own. There's plenty of examples here to learn from!
 
