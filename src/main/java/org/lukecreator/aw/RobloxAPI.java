@@ -133,19 +133,17 @@ public class RobloxAPI {
                 }
             }
             if (response.statusCode() != 200) {
-                System.out.println("getUserById(" + userId + ") - response code " + response.statusCode() + ": " + response.body());
                 return null;
             }
 
-            // {"created":"2022-01-16T03:33:49.443Z","isBanned":false,"externalAppDisplayName":null,"hasVerifiedBadge":false,"id":3233825722,"name":"abilityward","displayName":"lukecreator"}
             JsonObject json = JsonParser.parseString(body).getAsJsonObject();
             return new User(
                     userId,
                     json.get("name").getAsString(),
+                    json.get("description").getAsString(),
                     convertForeignDate(json.get("created").getAsString())
             );
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }
@@ -162,10 +160,8 @@ public class RobloxAPI {
 
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            if (response.statusCode() != 200) {
-                System.out.println("searchUsersByUsername(" + username + ") - response code " + response.statusCode() + ": " + response.body());
+            if (response.statusCode() != 200)
                 return new User[0];
-            }
             JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
             JsonArray userList = json.getAsJsonArray("data").getAsJsonArray();
             User[] users = new User[userList.size()];
@@ -176,7 +172,6 @@ public class RobloxAPI {
             }
             return users;
         } catch (Exception e) {
-            e.printStackTrace();
             return new User[0];
         }
     }
@@ -208,10 +203,8 @@ public class RobloxAPI {
                 }
                 return null;
             }
-            if (response.statusCode() != 200) {
-                System.out.println("getUserByCurrentUsername(" + username + ") - response code " + response.statusCode() + ": " + response.body());
+            if (response.statusCode() != 200)
                 return null;
-            }
 
             String body = response.body();
             JsonObject json = JsonParser.parseString(body).getAsJsonObject();
@@ -234,7 +227,6 @@ public class RobloxAPI {
             // get the full info of this user by ID
             return getUserById(chosenUserId);
         } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }
@@ -382,7 +374,7 @@ public class RobloxAPI {
     }
 
 
-    public record User(long userId, String username, long creationDate) {
+    public record User(long userId, String username, String bio, long creationDate) {
         @NotNull
         @Override
         public String toString() {
