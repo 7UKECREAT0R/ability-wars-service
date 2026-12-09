@@ -53,9 +53,6 @@ public class RobloxSearchCommand extends BotCommand {
 
         eb.addField("Username", "[" + user.username() + "](" + user.getProfileURL() + ")", true);
         eb.addField("ID", String.valueOf(user.userId()), true);
-        String bio = user.bio();
-        if (bio != null && !bio.isBlank())
-            eb.addField("Bio", user.bio(), false);
 
         RobloxAPI.renderAvatarBustImageURLAsync(user.userId(), successfulBustImage -> {
             if (successfulBustImage != null)
